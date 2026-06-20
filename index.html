@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Currency Converter</h1>
+
+        <form id="converter-form">
+            <input
+                type="number"
+                id="amount"
+                placeholder="Введите сумму"
+                required
+            >
+
+            <select id="from-currency"></select>
+
+            <select id="to-currency"></select>
+
+            <button type="submit">Convert</button>
+        </form>
+
+        <p id="result"></p>
+    </div>
+    <br><br>
+<nav class="navbar-bottom">
+  <a href="https://gtaprovince.ru/" target="_blank" class="nav-button">Скачать Мта Провинцию</a>
+  <a href="https://capeducation.getcourse.ru/pl/teach/control/lesson/view?id=330527979#lessonAnswerForm" target="_blank" class="nav-button">Школа Cap Education</a>
+  <a href="https://project17894936.tilda.ws/page126789053.html" target="_blank" class="nav-button">Контакты</a>
+</nav>
+<div class="hero">
+    <h2>Привет, я Aimu 👋</h2>
+    <p>Начинающий веб-разработчик но уже закончил учебу над 3 языками если быть точнее то Html,Css,JavaScript</p>
+</div>
+<img src="photo.png">
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("converter-form");
+    const amountInput = document.getElementById("amount");
+    const fromCurrencySelect = document.getElementById("from-currency");
+    const toCurrencySelect = document.getElementById("to-currency");
+    const resultDisplay = document.getElementById("result");
+
+    const apiUrl = "https://api.exchangerate-api.com/v4/latest/USD";
+
+    fetch(apiUrl)
+        .then(response => response.json())
+        .then(data => {
+            const currencies = Object.keys(data.rates);
+
+            currencies.forEach(currency => {
+                const option1 = document.createElement("option");
+                option1.value = currency;
+                option1.textContent = currency;
+
+                const option2 = document.createElement("option");
+                option2.value = currency;
+                option2.textContent = currency;
+
+                fromCurrencySelect.appendChild(option1);
+                toCurrencySelect.appendChild(option2);
+            });
+
+            fromCurrencySelect.value = "USD";
+            toCurrencySelect.value = "EUR";
+        });
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const amount = Number(amountInput.value);
+        const fromCurrency = fromCurrencySelect.value;
+        const toCurrency = toCurrencySelect.value;
+
+        fetch(`https://api.exchangerate-api.com/v4/latest/${fromCurrency}`)
+            .then(response => response.json())
+            .then(data => {
+                const rate = data.rates[toCurrency];
+                const result = (amount * rate).toFixed(2);
+
+                resultDisplay.textContent =
+                    `${amount} ${fromCurrency} = ${result} ${toCurrency}`;
+            });
+    });
+});
+    </script>
+</body>
+</html>
